@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMEVERSE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09070f;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px 7%;background:#120c1d;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #63349a;
+}
+.logo{font-size:25px;font-weight:bold;color:#a65cff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{
+ padding:65px 7%;background:linear-gradient(120deg,#170d29,#09070f);
+}
+.hero h1{font-size:45px;margin-bottom:10px}
+.hero span{color:#a65cff}
+.hero p{color:#b9adc9}
+input{
+ width:100%;padding:15px;margin-top:20px;
+ border-radius:10px;border:1px solid #8e48d8;
+ background:#1b1425;color:white;font-size:16px;
+}
+main{padding:30px 7%}
+h2{color:#c18aff}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{
+ padding:10px 16px;border:0;border-radius:8px;
+ background:#803cc4;color:white;cursor:pointer;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.card{
+ background:#191222;border:1px solid #482568;
+ border-radius:12px;overflow:hidden;cursor:pointer;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#b36aff}
+.poster{
+ height:150px;display:flex;align-items:center;
+ justify-content:center;font-size:25px;font-weight:bold;
+ background:linear-gradient(135deg,#241044,#7034a1);
+}
+.card h3{padding:0 12px;margin-bottom:5px}
+.card p{padding:0 12px;color:#b9adc9;font-size:13px}
+.rating{color:#ffd36a;padding:0 12px 12px}
+footer{text-align:center;padding:30px;color:#92869e}
+.modal{
+ display:none;position:fixed;inset:0;background:#000d;
+ padding:25px;align-items:center;justify-content:center;
+}
+.box{background:#1b1227;padding:25px;border:1px solid #a65cff;border-radius:15px;max-width:450px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANIMEVERSE 💜</div>
+<nav><a href="#home">Home</a><a href="#explore">Explore</a></nav>
+</header>
+
+<section class="hero" id="home">
+<h1>WELCOME TO <span>ANIMEVERSE</span></h1>
+<p>Discover your favourite anime universe.</p>
+<p>Explore stories, characters and ratings.</p>
+<input id="search" placeholder="🔍 Search your favourite anime...">
+</section>
+
+<main id="explore">
+<h2>🔥 Explore Anime</h2>
+<div class="filters">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Action')">Action</button>
+<button onclick="filter('Adventure')">Adventure</button>
+<button onclick="filter('Fantasy')">Fantasy</button>
+</div>
+<div class="grid" id="anime"></div>
+</main>
+
+<div class="modal" id="modal" onclick="this.style.display='none'">
+<div class="box" onclick="event.stopPropagation()">
+<button onclick="document.getElementById('modal').style.display='none'">✕</button>
+<h2 id="title"></h2>
+<p id="description"></p>
+<p id="genres"></p>
+</div>
+</div>
+
+<footer>© 2026 ANIMEVERSE | Anime Information Website</footer>
+
+<script>
+const data=[
+{n:"ONE PIECE",y:1999,r:"9.0",g:"Adventure",d:"Follow Monkey D. Luffy and his crew on their journey to find the legendary One Piece treasure."},
+{n:"NARUTO",y:2002,r:"8.4",g:"Action",d:"The journey of Naruto Uzumaki, a young ninja dreaming of becoming Hokage."},
+{n:"BLEACH",y:2004,r:"8.2",g:"Action",d:"Ichigo Kurosaki becomes a Soul Reaper and protects the world from dangerous spirits."},
+{n:"ATTACK ON TITAN",y:2013,r:"9.1",g:"Action",d:"Humanity fights for survival against mysterious Titans beyond the walls."},
+{n:"JUJUTSU KAISEN",y:2020,r:"8.5",g:"Action",d:"Yuji Itadori enters the dangerous world of curses and Jujutsu sorcerers."},
+{n:"DEMON SLAYER",y:2019,r:"8.6",g:"Fantasy",d:"Tanjiro joins the Demon Slayer Corps to protect humanity and help his sister."},
+{n:"SOLO LEVELING",y:2024,r:"8.6",g:"Fantasy",d:"Sung Jinwoo discovers a mysterious system that allows him to become stronger."},
+{n:"DEATH NOTE",y:2006,r:"8.9",g:"Adventure",d:"Light Yagami discovers a mysterious notebook with extraordinary powers."}
+];
+
+let current="All";
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("anime").innerHTML=data.filter(a=>
+(current==="All"||a.g===current)&&a.n.toLowerCase().includes(q)
+).map((a,i)=>`
+<div class="card" onclick="show(${data.indexOf(a)})">
+<div class="poster">${a.n}</div>
+<h3>${a.n}</h3>
+<p>${a.y} | ${a.g}</p>
+<div class="rating">⭐ ${a.r}/10</div>
+</div>`).join("");
+}
+
+function filter(g){current=g;render()}
+
+function show(i){
+let a=data[i];
+document.getElementById("title").innerText=a.n;
+document.getElementById("description").innerText=a.d;
+document.getElementById("genres").innerText="Genre: "+a.g+" | Year: "+a.y+" | Rating: "+a.r;
+document.getElementById("modal").style.display="flex";
+}
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
